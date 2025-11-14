@@ -14,13 +14,238 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          check_in_date: string
+          check_out_date: string
+          created_at: string
+          guest_email: string
+          guest_name: string
+          guest_phone: string | null
+          id: string
+          number_of_guests: number
+          room_id: string
+          special_requests: string | null
+          status: string | null
+          total_price: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          check_in_date: string
+          check_out_date: string
+          created_at?: string
+          guest_email: string
+          guest_name: string
+          guest_phone?: string | null
+          id?: string
+          number_of_guests?: number
+          room_id: string
+          special_requests?: string | null
+          status?: string | null
+          total_price: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          check_in_date?: string
+          check_out_date?: string
+          created_at?: string
+          guest_email?: string
+          guest_name?: string
+          guest_phone?: string | null
+          id?: string
+          number_of_guests?: number
+          room_id?: string
+          special_requests?: string | null
+          status?: string | null
+          total_price?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string | null
+          preferences: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name: string
+          id: string
+          phone?: string | null
+          preferences?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string | null
+          preferences?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      restaurant_tables: {
+        Row: {
+          capacity: number
+          id: string
+          is_available: boolean | null
+          location: string | null
+          table_number: number
+        }
+        Insert: {
+          capacity: number
+          id?: string
+          is_available?: boolean | null
+          location?: string | null
+          table_number: number
+        }
+        Update: {
+          capacity?: number
+          id?: string
+          is_available?: boolean | null
+          location?: string | null
+          table_number?: number
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          capacity: number
+          created_at: string
+          description: string
+          features: Json | null
+          id: string
+          image_url: string | null
+          is_available: boolean | null
+          price_per_night: number
+          room_type: string
+          title: string
+        }
+        Insert: {
+          capacity?: number
+          created_at?: string
+          description: string
+          features?: Json | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean | null
+          price_per_night: number
+          room_type: string
+          title: string
+        }
+        Update: {
+          capacity?: number
+          created_at?: string
+          description?: string
+          features?: Json | null
+          id?: string
+          image_url?: string | null
+          is_available?: boolean | null
+          price_per_night?: number
+          room_type?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      table_reservations: {
+        Row: {
+          created_at: string
+          guest_email: string
+          guest_name: string
+          guest_phone: string | null
+          id: string
+          number_of_guests: number
+          reservation_date: string
+          reservation_time: string
+          special_requests: string | null
+          status: string | null
+          table_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          guest_email: string
+          guest_name: string
+          guest_phone?: string | null
+          id?: string
+          number_of_guests: number
+          reservation_date: string
+          reservation_time: string
+          special_requests?: string | null
+          status?: string | null
+          table_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          guest_email?: string
+          guest_name?: string
+          guest_phone?: string | null
+          id?: string
+          number_of_guests?: number
+          reservation_date?: string
+          reservation_time?: string
+          special_requests?: string | null
+          status?: string | null
+          table_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "table_reservations_table_id_fkey"
+            columns: ["table_id"]
+            isOneToOne: false
+            referencedRelation: "restaurant_tables"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "table_reservations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      check_room_availability: {
+        Args: { p_check_in: string; p_check_out: string; p_room_id: string }
+        Returns: boolean
+      }
+      check_table_availability: {
+        Args: { p_date: string; p_table_id: string; p_time: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
